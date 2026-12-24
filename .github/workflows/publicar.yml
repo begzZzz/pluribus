@@ -1,0 +1,43 @@
+name: Publicar
+
+# Só à mão: publica o instalador de uma rodada do "Windows" que passou inteira, sem montar outro.
+on:
+  workflow_dispatch:
+    inputs:
+      rodada:
+        description: Número da rodada do Windows (o fim do endereço dela)
+        required: true
+      versao:
+        description: Versão, como 1.0.0
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RODADA: ${{ inputs.rodada }}
+      VERSAO: ${{ inputs.versao }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          [[ "$RODADA" =~ ^[0-9]+$ && "$VERSAO" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh api "repos/$GH_REPO/actions/runs/$RODADA" > rodada.json
+          [ "$(jq -r '[.name, .conclusion, .event, .head_branch] | join(" ")' rodada.json)" = "Windows success push main" ]
+          gh run download "$RODADA" -n instalador -D pronto
+          arquivo=$(find pronto -name "Pluribus-Instalador-$VERSAO.exe")
+          [ -f "$arquivo" ]
+          soma=$(sha256sum "$arquivo" | cut -d' ' -f1)
+          { cat "instalador/notas-$VERSAO.md"; printf '\n**SHA-256 do instalador:** `%s`\n' "$soma"; } > notas.md
+          gh release create "v$VERSAO" "$arquivo" --target "$(jq -r .head_sha rodada.json)" --title "Pluribus $VERSAO" --notes-file notas.md
+          echo "Publicado: $soma"
