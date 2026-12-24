@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pluribus"
+version = "1.0.0"
+description = "Central de Inteligência Pessoal"
+requires-python = ">=3.12"
+readme = "README.md"
+authors = [{ name = "begzzZ" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "CREDITOS.md"]
+dependencies = [
+  "PySide6>=6.7,<7",
+  "mcp>=1.20,<2",  # 0.7: local MCP server for the Claude Desktop extension (official SDK)
+  "pywinpty>=3.1,<4; sys_platform == 'win32'",  # 0.8: terminals in "Integrar IAs" (Windows ConPTY)
+]
+
+[project.optional-dependencies]
+voz = ["faster-whisper>=1.1,<2"]  # 1.0: local transcription; the app also installs it with one click
+dev = ["pytest>=8,<9", "numpy>=1.26"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"pluribus.desktop" = ["qml/*.qml", "qml/qmldir", "web/terminal/*.html", "web/terminal/vendor/*", "assets/*.ico", "assets/*.svg", "manual/*", "voz-*.txt"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

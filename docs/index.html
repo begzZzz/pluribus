@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluribus: suas IAs num time só</title>
+<meta name="description" content="Aplicativo gratuito e de código aberto para Windows que põe Claude, ChatGPT e Gemini para trabalhar juntos, com a sua memória, no seu computador.">
+<meta property="og:title" content="Pluribus: suas IAs num time só">
+<meta property="og:description" content="Peça uma vez. Elas planejam, fazem, revisam e votam. Gratuito, de código aberto e em português.">
+<meta property="og:image" content="capa.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%238b5cf6'/%3E%3Ccircle cx='10' cy='26' r='7' fill='%23ff9d5c'/%3E%3Ccircle cx='54' cy='22' r='7' fill='%236fa8ff'/%3E%3Ccircle cx='42' cy='55' r='7' fill='%234fd8a0'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b0716;--card:#160e2a;--line:#33225c;--text:#f6f0ff;--soft:#c3b3de;--violet:#7c3aed;--lilac:#c79bff;--claude:#ff9d5c;--gpt:#4fd8a0;--gemini:#6fa8ff;--sun:#ffd166}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--bg);color:var(--text);font:18px/1.6 "Segoe UI",Inter,system-ui,-apple-system,Roboto,sans-serif}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--lilac)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--lilac);outline-offset:4px;border-radius:8px}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2{letter-spacing:-.035em;line-height:1.04;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px);max-width:17ch}
+h3{font-size:22px;letter-spacing:-.01em;line-height:1.25}
+p{max-width:62ch}
+.soft{color:var(--soft)}
+header{background:radial-gradient(900px 620px at 72% 18%,#3a1a80,transparent 70%);padding:28px 0 72px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:16px}
+nav b{font-size:20px;letter-spacing:-.02em}
+nav div{display:flex;gap:24px}
+nav a{color:var(--soft);text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--text)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-top:56px}
+h1{font-size:clamp(44px,7.4vw,86px)}
+.hero p{font-size:21px;margin:24px 0 32px;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;border-radius:16px;background:var(--violet);color:#fff;font-weight:700;font-size:19px;text-decoration:none}
+.go:hover{background:#8b4bf5}
+.hero .small{font-size:15px;margin:14px 0 0}
+.film{margin-top:64px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000}
+.film video{width:100%}
+section{padding:88px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.steps div{border-top:4px solid var(--c);padding-top:18px}
+.steps p{color:var(--soft);margin-top:8px}
+.row{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:center;margin-top:72px}
+.row.inv{grid-template-columns:1.35fr 1fr}
+.row.inv img{order:-1}
+.row p{color:var(--soft);margin-top:14px}
+.row img{border-radius:18px;border:1px solid var(--line)}
+.scroll{overflow-x:auto;margin-top:28px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:17px}
+th,td{text-align:left;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:15px;font-weight:600}
+details{border-bottom:1px solid var(--line);max-width:820px}
+summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px}
+details p{padding:0 0 22px;color:var(--soft)}
+footer{margin-top:88px;border-top:1px solid var(--line);padding:32px 0 56px;color:var(--soft);font-size:15px}
+footer p+p{margin-top:10px}
+.orbit{animation:o 26s linear infinite;transform-origin:200px 200px}
+.back{animation:o 26s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes o{to{transform:rotate(360deg)}}
+@media(max-width:620px){table{min-width:0;font-size:15px}th,td{padding-right:12px}}
+@media(max-width:860px){.hero,.row,.row.inv,.steps,@media(prefers-reduced-motion:reduce){.orbit,.back{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<nav aria-label="Principal"><b>Pluribus</b><div><a href="#como">Como funciona</a><a href="#custos">Custos</a><a href="#perguntas">Perguntas</a><a href="https://github.com/begzZzz/pluribus">GitHub</a></div></nav>
+<div class="hero">
+<div>
+<h1>Suas IAs, finalmente num time só</h1>
+<p>Peça uma vez. O Claude, o ChatGPT e o Gemini planejam, fazem, revisam e votam. Você recebe pronto, no seu Windows, sem copiar e colar de uma aba para a outra.</p>
+<a class="go" href="https://github.com/begzZzz/pluribus/releases/latest">Baixar para Windows</a>
+<p class="small">Gratuito e de código aberto. Windows 10 ou 11, 64 bits. Cerca de 140 MB.</p>
+</div>
+<svg viewBox="0 0 400 400" role="img" aria-label="Três personagens redondos, laranja, verde e azul, girando em volta do núcleo roxo do Pluribus">
+<defs><radialGradient id="p"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#d9b8ff"/><stop offset="1" stop-color="#7c3aed"/></radialGradient><radialGradient id="h"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".6"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<g id="face"><ellipse cx="-10" cy="-3" rx="5" ry="7" fill="#1a1029"/><ellipse cx="10" cy="-3" rx="5" ry="7" fill="#1a1029"/><circle cx="-8.5" cy="-6" r="2" fill="#fff"/><circle cx="11.5" cy="-6" r="2" fill="#fff"/><path d="M-10 12 Q0 21 10 12" stroke="#1a1029" stroke-width="3.5" fill="none" stroke-linecap="round"/></g></defs>
+<circle cx="200" cy="200" r="190" fill="url(#h)"/><circle cx="200" cy="200" r="138" fill="none" stroke="#7c5bd0" stroke-opacity=".6" stroke-width="2"/>
+<circle cx="200" cy="200" r="58" fill="url(#p)"/><circle cx="200" cy="200" r="66" fill="none" stroke="#e6d4ff" stroke-width="3"/><path d="M200 168 L228 184 V216 L200 232 L172 216 V184Z M200 168 V232 M228 184 L172 216 M228 216 L172 184" stroke="#7c3aed" stroke-width="3.5" fill="none"/>
+<g class="orbit"><g transform="translate(200 62)"><g class="back"><circle r="36" fill="#ff9d5c"/><use href="#face"/></g></g><g transform="translate(319.5 269)"><g class="back"><circle r="36" fill="#4fd8a0"/><use href="#face"/></g></g><g transform="translate(80.5 269)"><g class="back"><circle r="36" fill="#6fa8ff"/><use href="#face"/></g></g></g>
+</svg>
+</div>
+<div class="film"><video controls preload="none" poster="capa.jpg" width="1920" height="1080" src="pluribus.mp4" aria-label="Vídeo de um minuto que apresenta o Pluribus, com legendas"></video></div>
+</div></header>
+
+<main class="w">
+<section id="como">
+<h2>Você pede. Elas se entendem.</h2>
+<div class="steps">
+<div style="--c:var(--claude)"><h3>Uma planeja</h3><p>Você escolhe quem coordena. Ela divide o trabalho e diz quem faz o quê.</p></div>
+<div style="--c:var(--gemini)"><h3>As outras fazem</h3><p>Texto, código e imagens passam de uma para a outra sem você no meio.</p></div>
+<div style="--c:var(--gpt)"><h3>Todas criticam</h3><p>Elas apontam falhas, ajustam e votam. Você pode parar, editar ou devolver ao time quando quiser.</p></div>
+</div>
+
+<div class="row"><div><h3>O site chega rodando</h3><p>Veja como fica no computador, no tablet e no celular antes de salvar. Este aqui foi feito pelo time, com a foto do Gemini, a partir de um pedido de uma frase.</p></div>
+<img src="rodando.webp" width="1200" height="850" loading="lazy" alt="Site de uma cafeteria rodando dentro do Pluribus."></div>
+
+<div class="row inv"><div><h3>Um cérebro só, e ele é seu</h3><p>Uma pasta de textos no seu computador, com o que você quer que elas saibam. Todas leem a mesma coisa. Para gravar, precisam do seu aceite, e você pode desfazer.</p></div>
+<img src="inicio.webp" width="1400" height="788" loading="lazy" alt="Tela inicial do Pluribus, com o assistente no centro."></div>
+
+<div class="row"><div><h3>No fim do dia, elas aprendem</h3><p>Um clique resume o que foi feito, decidido e o que deu errado. Outro atualiza o contexto de cada IA, para o erro de hoje não voltar amanhã.</p></div>
+<img src="dia.webp" width="1000" height="884" loading="lazy" alt="Resumo do dia escrito pelas IAs, pronto para o usuário revisar."></div>
+<p class="soft" style="margin-top:56px">E ainda: conversa por voz, com vozes gratuitas que rodam no PC, terminais lado a lado para quem programa, e o gasto de cada etapa à vista.</p>
+</section>
+
+<section id="custos">
+<h2>O Pluribus é grátis. As IAs, depende.</h2>
+<p class="soft" style="margin-top:18px">Ele usa os programas oficiais de cada empresa, com a sua conta. Uma IA já basta para começar.</p>
+<div class="scroll"><table>
+<tr><th>IA</th><th>Como entra</th><th>O que gasta</th></tr>
+<tr><td>ChatGPT</td><td>Sua conta do ChatGPT</td><td>O limite do seu plano. Imagens pedem plano pago</td></tr>
+<tr><td>Gemini</td><td>Sua conta Google</td><td>O limite da sua conta. Existe cota grátis</td></tr>
+<tr><td>Claude</td><td>Chave de API</td><td>Pago por uso, direto à Anthropic</td></tr>
+</table></div>
+</section>
+
+<section id="perguntas">
+<h2>Perguntas de quem é desconfiado, com razão</h2>
+<div style="margin-top:28px">
+<details><summary>Meus dados vão para onde?</summary><p>Seu cérebro, suas conversas e seus trabalhos ficam no seu PC. O Pluribus não tem servidor e não coleta nada. Para responder, a IA que você ligou recebe a pergunta e os trechos do cérebro que você liberou, conforme os termos dela.</p></details>
+<details><summary>Por que o Windows avisa que o arquivo é desconhecido?</summary><p>Porque a assinatura digital é paga, e este é um projeto gratuito. O código é aberto, e cada versão traz o código de conferência (SHA-256) ao lado do instalador.</p></details>
+<details><summary>Preciso saber programar?</summary><p>Não. O instalador traz tudo, e na primeira abertura o Pluribus cria a sua pasta e abre a janela para ligar cada IA. Há um manual ilustrado dentro do app.</p></details>
+<details><summary>Posso confiar no que elas entregam?</summary><p>Confira sempre. Uma revisa a outra, e isso pega muita coisa, mas elas ainda erram e inventam preços, telefones e nomes de exemplo.</p></details>
+<details><summary>Funciona no Mac ou no Linux?</summary><p>Por enquanto, só no Windows.</p></details>
+</div>
+</section>
+
+</main>
+
+<footer><div class="w">
+<p><a href="https://github.com/begzZzz/pluribus">Código no GitHub</a> · <a href="https://github.com/begzZzz/pluribus/blob/main/LICENSE">Licença Apache 2.0</a> · <a href="https://github.com/begzZzz/pluribus/blob/main/CREDITOS.md">Créditos</a> · <a href="https://github.com/begzZzz/pluribus/issues">Contar um problema</a></p>
+<p>Projeto independente, sem vínculo com Anthropic, OpenAI, Google ou ElevenLabs. Claude, ChatGPT, Gemini e os outros nomes são marcas dos seus donos. As telas usam uma pessoa e um café inventados.</p>
+</div></footer>
+</body>
+</html>

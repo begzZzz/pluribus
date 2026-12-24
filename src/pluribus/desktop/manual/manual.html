@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual do Pluribus</title>
+<style>
+:root{--bg:#0d0a16;--card:#171026;--line:#34225a;--text:#f3edfc;--soft:#c7bad8;--link:#c79bff;--violet:#8b5cf6;--ok:#7de6ba;--warn:#ffca78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.page{max-width:1120px;margin:0 auto;padding:40px 24px 96px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+header{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:28px}
+header p{max-width:62ch;color:var(--soft);font-size:19px;margin:8px 0 0}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;margin:64px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+main>section:first-child h2{margin-top:0}
+h3{font-size:19px;margin:32px 0 6px}
+p,ul,ol{max-width:68ch;margin:10px 0}
+li{margin:6px 0}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:4px}
+nav{position:sticky;top:24px;align-self:start;font-size:15px}
+nav ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+nav li{margin:0}
+nav a{display:block;padding:6px 0 6px 16px;color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--text)}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0 6px}
+figure{margin:0}
+figcaption{color:var(--soft);font-size:14px;max-width:68ch}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;font-size:14px}
+.cmd{display:flex;gap:8px;align-items:stretch;margin:12px 0;max-width:760px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:pre;background:#07050d;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:14px/1.5 Consolas,Menlo,monospace}
+button{font:inherit;font-size:14px;color:var(--text);background:rgba(139,92,246,.16);border:1px solid var(--line);border-radius:8px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover{background:rgba(139,92,246,.32)}
+.cmd.texto code{white-space:pre-wrap}
+q.fala{quotes:"“" "”";color:var(--link)}
+.nota{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 18px;margin:18px 0;max-width:72ch}
+.nota.atencao{border-color:#7a5a22}
+.nota p{margin:4px 0}
+.curto{counter-reset:c;list-style:none;padding:0}
+.curto li{counter-increment:c;display:grid;grid-template-columns:32px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+.curto li::before{content:counter(c);color:var(--link);font-weight:700}
+@media(max-width:820px){.page{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 16px 72px}nav{position:static}h2{margin-top:52px}}
+@media(max-width:620px){table{min-width:0}tr:first-child{display:none}tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}td{display:block;padding:2px 0;border:0}td:first-child{font-weight:700}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:#fff;color:#000}nav,button{display:none}.page{display:block}a,q.fala{color:#000}.cmd code,.nota{background:#fff}figcaption,th,header p{color:#333}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Manual do Pluribus</h1>
+<p>Como sair do zero e chegar a um assistente que conhece você, fala com a sua voz preferida e comanda um time de IAs no seu computador.</p>
+</header>
+
+<nav aria-label="Partes do manual">
+<ol>
+<li><a href="#caminho">O caminho curto</a></li>
+<li><a href="#precisa">O que você precisa</a></li>
+<li><a href="#instalar">Instalar</a></li>
+<li><a href="#conectar">Conectar as IAs</a></li>
+<li><a href="#cerebro">Montar o cérebro</a></li>
+<li><a href="#assistente">Pedir ao assistente</a></li>
+<li><a href="#voz">Dar uma voz</a></li>
+<li><a href="#time">Usar o time</a></li>
+<li><a href="#fechar">Fechar o dia</a></li>
+<li><a href="#terminais">Terminais</a></li>
+<li><a href="#privacidade">O que sai do PC</a></li>
+<li><a href="#custo">Quanto gasta</a></li>
+<li><a href="#problemas">Deu problema?</a></li>
+</ol>
+</nav>
+
+<main>
+<section id="caminho">
+<h2>O caminho curto</h2>
+<p>Se você só fizer isto, já terá quase tudo funcionando. Cada passo tem a sua parte mais abaixo.</p>
+<ol class="curto">
+<li><span>Instale o Pluribus e abra. <a href="#instalar">Como instalar</a></span></li>
+<li><span>Conecte pelo menos uma IA. Duas ou três formam um time. <a href="#conectar">Como conectar</a></span></li>
+<li><span>Crie o seu cérebro e preencha uma página sobre você. É o que mais muda a qualidade das respostas. <a href="#cerebro">Como montar</a></span></li>
+<li><span>Libere a leitura do cérebro para as IAs. Até você liberar, elas não veem nada.</span></li>
+<li><span>Escolha uma voz e fale com ele. <a href="#voz">Vozes</a></span></li>
+<li><span>Em <b>Configurações</b>, clique em <b>Testar todas as conexões</b>. O que faltar aparece com a solução.</span></li>
+</ol>
+<figure>
+<img src="inicio.webp" width="1400" height="788" alt="Tela inicial do Pluribus: menu à esquerda, assistente no centro com sugestões de pedidos e, à direita, a demanda do momento, as IAs ligadas, as pendências e os botões de fechar o dia.">
+<figcaption>A tela Início. Clique numa sugestão, escreva ou fale. As telas deste manual usam uma pessoa e um café inventados.</figcaption>
+</figure>
+</section>
+
+<section id="precisa">
+<h2>O que você precisa</h2>
+<ul>
+<li>Um computador com Windows 10 (1809 ou mais novo) ou Windows 11, e internet.</li>
+<li>Conta em pelo menos uma das IAs da tabela. Não precisa de placa de vídeo.</li>
+<li>Microfone, só se quiser falar com ele.</li>
+</ul>
+<div class="scroll"><table>
+<tr><th>IA</th><th>O que faz no Pluribus</th><th>Conta</th></tr>
+<tr><td>Claude</td><td>Planeja, escreve, programa, revisa e vê imagens</td><td>Chave de API (paga por uso). O plano grátis não inclui o Claude Code</td></tr>
+<tr><td>ChatGPT</td><td>Escreve, programa, revisa, vê e gera imagens</td><td>Conta do ChatGPT. Gerar imagens pede plano pago</td></tr>
+<tr><td>Gemini</td><td>Escreve, revisa e gera imagens. Não vê as imagens prontas por aqui</td><td>Conta Google. Existe cota grátis</td></tr>
+<tr><td>Muse</td><td>Participa pelo app dele: você copia o pedido e traz a resposta</td><td>Conta da Meta</td></tr>
+</table></div>
+<p>As regras e os planos de cada empresa mudam. Confira os termos da sua conta antes de usar.</p>
+</section>
+
+<section id="instalar">
+<h2>Instalar</h2>
+<ol>
+<li>Baixe o <b>Pluribus-Instalador</b> na página do projeto no GitHub, em <b>Releases</b>, e abra o arquivo.</li>
+<li>Se o Windows mostrar <b>O Windows protegeu o computador</b>, é porque o instalador ainda não tem assinatura digital paga. Se você baixou da página oficial, clique em <b>Mais informações</b> e em <b>Executar assim mesmo</b>.</li>
+<li>Siga os passos. Não precisa ser administrador nem instalar o Python.</li>
+</ol>
+<p>Para atualizar, instale a versão nova por cima. Para remover, use <b>Aplicativos instalados</b>, no Windows: o seu cérebro, as conversas e as configurações continuam no PC.</p>
+</section>
+
+<section id="conectar">
+<h2>Conectar as IAs</h2>
+<p>O Pluribus conversa com programas oficiais de cada empresa, que você instala uma vez. Para instalar, abra o menu Iniciar, digite <b>PowerShell</b>, abra e cole o comando. Se o programa não for encontrado depois, feche o PowerShell e abra outro.</p>
+<p><b>Mais fácil:</b> na primeira vez, depois do cérebro, o Pluribus mostra <b>Ligue as suas IAs</b>. Um clique abre a janela, instala o programa oficial e pede a sua conta. Para ver essa tela de novo, vá em <b>Configurações</b> e clique em <b>Ligar as IAs…</b> Os passos à mão estão abaixo.</p>
+
+<h3>Claude</h3>
+<div class="cmd"><code>irm https://claude.ai/install.ps1 | iex</code><button type="button">Copiar</button></div>
+<p>Depois, crie uma chave de API em <a href="https://platform.claude.com/">platform.claude.com</a>. No Pluribus, abra <b>Inteligências</b> e, no cartão do Claude, clique em <b>Usar chave de API…</b> e cole. A Anthropic pede chave de API quando o Claude é usado por aplicativos de outros desenvolvedores, como este.</p>
+
+<h3>ChatGPT</h3>
+<div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"</code><button type="button">Copiar</button></div>
+<p>Depois, rode <code>codex</code> e escolha entrar com a conta do ChatGPT. É esse login que permite gerar imagens pelo ChatGPT. Também dá para usar chave de API nas respostas de texto.</p>
+
+<h3>Gemini</h3>
+<div class="cmd"><code>irm https://antigravity.google/cli/install.ps1 | iex</code><button type="button">Copiar</button></div>
+<p>Depois, rode <code>agy</code> e entre com a sua conta Google.</p>
+
+<h3>Confira</h3>
+<p>Volte ao Pluribus, abra <b>Configurações</b> e clique em <b>Testar todas as conexões</b>. Para pedir ajuda a alguém, use <b>Copiar resultado</b>: o texto não leva nada do seu cérebro nem das suas conversas.</p>
+<figure>
+<img src="conexoes.webp" width="1166" height="486" alt="Teste de conexões: Claude, ChatGPT, imagens, cérebro e microfone funcionando, e o Gemini com a instrução de clicar em Ligar as IAs.">
+<figcaption>Exemplo de resultado. O que falta vem com o jeito de resolver.</figcaption>
+</figure>
+<div class="nota"><p><b>Chaves e senhas:</b> cole a chave só no Pluribus, nunca numa conversa. Ela fica no cofre de credenciais do Windows, e <b>Voltar ao login</b> a apaga.</p></div>
+</section>
+
+<section id="cerebro">
+<h2>Montar o cérebro</h2>
+<p>O cérebro é uma pasta sua, com arquivos de texto. As IAs consultam o que ajuda em cada pergunta. É ele que faz a resposta parecer feita para você, e não para qualquer pessoa.</p>
+<ol>
+<li>No primeiro uso, o Pluribus pergunta se você já tem a pasta. Se não tem, clique em <b>Criar pasta Cérebro</b>: ela nasce em Documentos, já organizada, e não precisa de conta. Se você já usa uma pasta de notas em Markdown, clique em <b>Já tenho uma pasta</b>.</li>
+<li>Abra a pasta <b>01-Perfil</b> e preencha o arquivo <b>contexto-definitivo.md</b> com qualquer editor de texto.</li>
+<li>Quando o Pluribus perguntar, clique em <b>Liberar a leitura</b>. Dá para mudar depois em <b>Configurações</b>, na parte <b>O que as IAs podem ler do seu cérebro</b>.</li>
+</ol>
+<p>Com a leitura liberada, as IAs consultam qualquer área sem perguntar. <b>Gravar é diferente:</b> nenhuma IA muda o seu cérebro sem o seu aceite. Quando uma quiser guardar algo, você vê quem pede, o texto e o lugar, e decide.</p>
+<h3>Prefere escolher por área?</h3>
+<p>Desligue <b>As IAs podem ler todo o meu cérebro, sem perguntar</b> e escolha o nível de cada uma:</p>
+<div class="scroll"><table>
+<tr><th>Nível</th><th>O que acontece</th><th>Bom para</th></tr>
+<tr><td>Livre</td><td>Os trechos que ajudam vão junto da pergunta, sem pedir</td><td>Perfil, Projetos, Regras</td></tr>
+<tr><td>Com confirmação</td><td>Só vai o arquivo que você liberar na hora</td><td>Trabalho</td></tr>
+<tr><td>Nunca sai do PC</td><td>As IAs não veem nem o nome dos arquivos. É o padrão</td><td>Pessoal</td></tr>
+</table></div>
+<h3>Um jeito rápido de preencher</h3>
+<p>Peça a uma IA que entreviste você e guarde o resultado. Escreva isto no assistente:</p>
+<div class="cmd texto"><code>Me entreviste para montar meu perfil. Uma pergunta por vez, no máximo oito, sobre o que faço, meus projetos e como gosto das respostas. No fim, escreva um resumo em tópicos.</code><button type="button">Copiar</button></div>
+<p>No resumo final, clique em <b>Salvar no cérebro</b>. Ele vai para a Inbox, para você revisar. Copie o que gostar para o contexto-definitivo.md.</p>
+<h3>Pendências</h3>
+<p>O que o Pluribus não soube onde guardar fica na <b>Inbox</b> e aparece no Início. Clique no nome para ler e no ✓ quando já tiver revisado: o item sai da lista, e o documento continua no cérebro.</p>
+<h3>Mantenha vivo</h3>
+<p>Sempre que uma resposta for boa, clique em <b>Salvar no cérebro</b>. O Pluribus escolhe o lugar, faz backup antes da primeira gravação do dia e deixa desfazer.</p>
+<div class="nota atencao"><p>Não guarde senhas, números de documentos nem dados de outras pessoas.</p></div>
+</section>
+
+<section id="assistente">
+<h2>Pedir ao assistente</h2>
+<p>Escreva ou fale normalmente. Estas frases ele entende na hora:</p>
+<div class="scroll"><table>
+<tr><th>Para</th><th>Diga</th></tr>
+<tr><td>Fazer um site</td><td><q class="fala">crie um site para uma floricultura</q></td></tr>
+<tr><td>Gerar uma imagem</td><td><q class="fala">gere uma imagem de um campo de flores ao amanhecer</q></td></tr>
+<tr><td>Passar um trabalho ao time</td><td><q class="fala">crie uma demanda para revisar meu currículo</q></td></tr>
+<tr><td>Acompanhar</td><td><q class="fala">como está a demanda</q>, <q class="fala">pause a demanda</q>, <q class="fala">continue a demanda</q></td></tr>
+<tr><td>Ver o resultado</td><td><q class="fala">mostre o site</q>, <q class="fala">leia a entrega</q>, <q class="fala">salve a entrega no cérebro</q></td></tr>
+<tr><td>Saber o gasto</td><td><q class="fala">quanto gastou a demanda?</q>, <q class="fala">como otimizar?</q></td></tr>
+<tr><td>Ouvir uma IA específica</td><td><q class="fala">pergunte ao Gemini o que ele acha disso</q></td></tr>
+<tr><td>Usar o cérebro</td><td><q class="fala">procure receitas no cérebro</q>, <q class="fala">salve isso no cérebro</q>, <q class="fala">ver a Inbox</q></td></tr>
+<tr><td>Conhecer</td><td><q class="fala">Pluribus, quem é você?</q></td></tr>
+<tr><td>Recomeçar</td><td><q class="fala">nova conversa</q></td></tr>
+</table></div>
+<p>Quer outro nome? Troque em <b>Configurações</b>, na parte <b>Nome do assistente</b>. Ele passa a se apresentar assim e a atender por ele.</p>
+<p>Quando ele propuser alguma coisa, responda “pode” ou “não”. Sites e demandas começam sem pedir confirmação; se foi engano, diga <q class="fala">pause a demanda</q>.</p>
+<figure>
+<img src="imagem.png" width="797" height="458" alt="Conversa em que o usuário pede uma imagem de um campo de flores e o ChatGPT responde com a imagem pronta.">
+<figcaption>Para mudar a imagem, diga o que quer diferente. Ele propõe a nova versão.</figcaption>
+</figure>
+</section>
+
+<section id="voz">
+<h2>Dar uma voz</h2>
+<ol>
+<li>No Início, clique no microfone ou aperte <b>Ctrl+Espaço</b>. Na primeira vez, aceite a instalação do componente que entende a fala. Ele roda no seu PC, e o áudio do microfone não sai dele.</li>
+<li>Fale. Ele responde em voz alta e volta a ouvir você. <b>Esc</b> interrompe.</li>
+<li>Em <b>Configurações</b>, na parte <b>Voz do assistente</b>, escolha a voz e clique em <b>Ouvir</b>.</li>
+</ol>
+<div class="scroll"><table>
+<tr><th>Voz</th><th>Como é</th><th>Custo</th></tr>
+<tr><td>Windows</td><td>Já vem pronta. É a mais simples</td><td>Nenhum</td></tr>
+<tr><td>Faber, Cadu, Jeff</td><td>Rápidas. Baixam uma vez e rodam no PC</td><td>Nenhum</td></tr>
+<tr><td>Dora, Alex, Santa</td><td>Mais expressivas. Baixam uma vez e rodam no PC</td><td>Nenhum</td></tr>
+<tr><td>Minha voz do ElevenLabs</td><td>A mais natural, com a voz que você criou lá</td><td>Créditos da sua conta</td></tr>
+</table></div>
+<h3>Usar a sua voz do ElevenLabs</h3>
+<ol>
+<li>Crie a voz no site do ElevenLabs. Use só a sua voz ou a de quem autorizou.</li>
+<li>No Pluribus, escolha <b>Minha voz do ElevenLabs</b> e clique em <b>Criar uma chave…</b>. Dê permissão a Text to Speech e Voices (leitura).</li>
+<li>Cole a chave, clique em <b>Conectar</b> e escolha a voz.</li>
+</ol>
+<p>Com ela, o texto das respostas faladas vai para o ElevenLabs. Buscas no cérebro, a Inbox e frases com dados sensíveis continuam numa voz do PC.</p>
+</section>
+
+<section id="time">
+<h2>Usar o time</h2>
+<p>Numa <b>demanda</b>, uma IA faz o papel de CEO: planeja, divide as etapas e chama as outras. Elas revisam o trabalho e ajustam até concordar. Você recebe a entrega pronta e um aviso quando algo depender de você.</p>
+<figure>
+<img src="conversa.webp" width="1092" height="458" alt="Conversa do time: o Claude entrega a página, o ChatGPT avisa que os preços de exemplo parecem reais, e o Gemini pede telefone clicável e a foto inteira no celular.">
+<figcaption>A Conversa do time mostra quem disse o quê, enquanto acontece. Está em Demandas e em Integrar IAs.</figcaption>
+</figure>
+<h3>Como pedir bem</h3>
+<ul>
+<li><b>Diga o resultado:</b> “um site de uma página”, “um texto de até 1.300 caracteres”.</li>
+<li><b>Diga para quem é</b> e o que não pode faltar.</li>
+<li><b>Diga o que fica de fora.</b> Pedidos abertos demais gastam mais e voltam piores.</li>
+<li><b>Imagem:</b> peça se quiser. O ChatGPT e o Gemini geram sozinhos: diga “com o Gemini” se preferir. Se um falhar, o outro assume. Se nenhum conseguir, você leva o pedido ao app e baixa a imagem; o Pluribus pega sozinho na pasta Downloads.</li>
+</ul>
+<h3>No fim</h3>
+<p>Não gostou de algo? <b>Editar</b> muda o texto com a sua mão, e <b>Voltar para a discussão</b> devolve ao time com o que você quer diferente. Em <b>Imagem</b>, dá para trocar ou tirar a imagem.</p>
+<figure>
+<img src="rodando.webp" width="1200" height="850" alt="Site de uma cafeteria rodando numa janela do Pluribus, com botões para ver como fica no computador, no tablet e no celular.">
+<figcaption>Um site feito pelo time, em Ver rodando. Clique em Tablet ou Celular para conferir os outros tamanhos.</figcaption>
+</figure>
+<p>Sites rodam dentro do Pluribus, em <b>Ver rodando</b>, e podem ser salvos numa pasta. Confira preços, telefones e nomes antes de publicar: as IAs inventam exemplos. A aba <b>Gasto de tokens</b> mostra o que mais pesou, e o CEO pode sugerir um pedido mais econômico.</p>
+<figure>
+<img src="gasto.webp" width="1106" height="886" alt="Gasto de tokens por etapa, com a análise do CEO e um pedido mais econômico para copiar.">
+<figcaption>Exemplo da análise de gasto, com números ilustrativos.</figcaption>
+</figure>
+<p>Quem é o CEO você escolhe em <b>Configurações</b>, na parte <b>Time de IAs</b>.</p>
+</section>
+
+<section id="fechar">
+<h2>Fechar o dia</h2>
+<p>A entrega mostra o que foi feito. O motivo, os erros e o que você mandou mudar ficam nas conversas. Dois botões no Início guardam isso:</p>
+<ol>
+<li><b>Resumo do dia.</b> Uma IA lê as demandas, as conversas com o assistente e o que as IAs falaram entre si, e escreve o que foi feito, decidido, aprendido e o que ficou pendente. Leia, corrija e clique em <b>Guardar no cérebro</b>. Fica um arquivo por dia, na pasta Diario.
+<figure><img src="dia.webp" width="1000" height="884" alt="Resumo do dia, com o que foi feito, decisões, o que as IAs aprenderam, preferências e pendências."></figure></li>
+<li><b>Atualizar as IAs.</b> Cada IA ligada a este PC lê o próprio contexto e o resumo, e propõe só o que falta. Se uma demorar, clique em <b>Seguir sem</b> ela: ela recebe este resumo na próxima vez. Confira, mude o que quiser e clique em <b>Guardar no contexto das IAs</b>. As linhas entram no fim, com a data. Nada do que já existe é apagado, e dá para desfazer.
+<figure><img src="ias.webp" width="1000" height="682" alt="Atualizar as IAs: ChatGPT, Claude e Gemini mostram as linhas que querem acrescentar ao próprio contexto, cada uma com uma caixa para marcar."></figure></li>
+</ol>
+<p>Também dá para pedir ao assistente: <q class="fala">faça o resumo do dia</q> e <q class="fala">atualize as IAs</q>.</p>
+<p>Esqueceu um dia? O próximo resumo pega também os anteriores, até uma semana. O dia vira às 5 da manhã.</p>
+<p>A memória dos aplicativos oficiais (o do ChatGPT, por exemplo) é separada, e o Pluribus não mexe nela. Para levar as novidades até lá, clique em <b>Copiar para o app</b> e cole numa conversa. O que você digita direto num terminal também não entra no resumo, só o que as IAs conversam entre si.</p>
+</section>
+
+<section id="terminais">
+<h2>Terminais, para quem programa</h2>
+<p>Em <b>Integrar IAs</b>, você abre o Claude, o Codex e o Agy em terminais lado a lado. Dentro do Pluribus, eles sabem conversar entre si, ler o seu cérebro, pedir imagens e propor demandas ao time. Uma demanda pedida por um terminal só começa quando você confirma.</p>
+<ul>
+<li><b>Ver rodando</b> abre o último site mexido na pasta dos terminais.</li>
+<li><b>Entregar imagem</b> grava na pasta a imagem que você copiou ou baixou.</li>
+<li>Nos terminais, cada programa usa o próprio login, e não a chave de API guardada no Pluribus.</li>
+</ul>
+</section>
+
+<section id="privacidade">
+<h2>O que sai do PC</h2>
+<ul>
+<li>Vão para a IA que responde: a sua pergunta, a conversa recente, seus anexos e os trechos do cérebro que ajudam. Com a leitura liberada, vale para todas as áreas, inclusive telefones e valores que estejam nos documentos.</li>
+<li>Não vai: o áudio do microfone. Se você escolher por área, também não vão as marcadas como <b>Nunca sai do PC</b>.</li>
+<li>Se o que você escreve parecer ter CPF, CNPJ, e-mail, telefone ou valores em reais, o envio para, mostra o que achou e espera a sua confirmação, uma vez por demanda. Preços e contatos que as IAs inventam para um site não param.</li>
+<li>Conversas, demandas e imagens ficam no seu PC, em <code>%APPDATA%\Pluribus</code>.</li>
+</ul>
+<p>Cada empresa tem a própria política sobre usar conversas para treinar modelos. Dá para ajustar isso nas configurações de cada conta.</p>
+</section>
+
+<section id="custo">
+<h2>Quanto gasta</h2>
+<p>O Pluribus é gratuito. O que gasta é a sua conta em cada IA:</p>
+<ul>
+<li><b>Com login:</b> as respostas contam no limite do seu plano.</li>
+<li><b>Com chave de API:</b> cada resposta é cobrada por uso. Defina um limite de gasto no site da empresa antes de começar.</li>
+<li><b>Uma pergunta ao assistente</b> usa uma IA uma vez. <b>Uma demanda</b> usa várias IAs, várias vezes.</li>
+</ul>
+</section>
+
+<section id="problemas">
+<h2>Deu problema?</h2>
+<p>Comece por <b>Testar todas as conexões</b>, em Configurações. Os casos mais comuns:</p>
+<div class="scroll"><table>
+<tr><th>O que aparece</th><th>O que fazer</th></tr>
+<tr><td>A IA “não está neste PC”, mas eu instalei</td><td>Feche e abra o Pluribus. Se continuar, rode o comando de instalação de novo</td></tr>
+<tr><td>A IA “não respondeu”</td><td>Abra o PowerShell, rode <code>claude</code>, <code>codex</code> ou <code>agy</code> e veja se a conta entra. Confira também o limite do plano</td></tr>
+<tr><td>A imagem não sai</td><td>Confira o limite do plano e o login no Codex e no Agy. Dá para baixar a imagem no app da IA: o Pluribus pega sozinho em Downloads</td></tr>
+<tr><td>As respostas não sabem nada sobre mim</td><td>Preencha o contexto-definitivo.md e veja se a leitura do cérebro está liberada em Configurações</td></tr>
+<tr><td>Ele não me ouve</td><td>No Windows, em Privacidade e segurança, Microfone, permita os aplicativos da área de trabalho</td></tr>
+<tr><td>A voz mudou no meio da fala</td><td>O ElevenLabs falhou ou ficou sem crédito, ou a frase não podia sair do PC. Ele usou uma voz local</td></tr>
+<tr><td>A demanda parou</td><td>Abra Demandas: a tela diz o motivo. Quase sempre basta clicar para continuar</td></tr>
+<tr><td>Um aviso “Isto é seu e vai junto para as IAs. Pode?”</td><td>O seu pedido tem telefone, e-mail, documento ou valor. Se for público ou inventado, confirme. Se for de outra pessoa, tire do pedido</td></tr>
+</table></div>
+</section>
+</main>
+</div>
+<script>
+document.querySelectorAll(".cmd button").forEach(function (button) {
+  button.addEventListener("click", function () {
+    var code = button.previousElementSibling, text = code.textContent;
+    function done(label) { button.textContent = label; setTimeout(function () { button.textContent = "Copiar"; }, 2000); }
+    function pick() { var r = document.createRange(); r.selectNodeContents(code); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done("Selecionado"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done("Copiado"); }, pick); else pick();
+  });
+});
+</script>
+</body>
+</html>

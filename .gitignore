@@ -1,0 +1,19 @@
+# Generated/local files
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.egg-info/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+build/
+dist/
+.coverage
+htmlcov/
