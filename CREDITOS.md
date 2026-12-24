@@ -31,3 +31,5 @@ Nenhuma imagem, voz, marca ou modelo do Open Ultron foi incluído. O texto da li
 - Vozes neurais: Piper `faber`, `cadu` e `jeff` (dados CC0, segundo os cartões dos modelos) e Kokoro-82M (Apache 2.0).
 - O motor kokoro-onnx (MIT), que usa o phonemizer e o espeak-ng (GPL 3.0). O Pluribus não os distribui: eles vêm do repositório
   oficial de pacotes do Python, direto para o seu PC, quando você escolhe uma voz neural.
+
+Desenvolvido por begzzZ, com apoio do Claude e do Codex.
